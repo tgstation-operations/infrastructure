@@ -1,0 +1,11 @@
+{% extends "base.njk" %}
+
+{% block title %}About /tg/Station13{% endblock title %}
+
+{% block content %}
+<article class="Content__Inner Newsletter">
+  <div class="Newsletter__Body">
+    {{ content | safe }}
+  </div>
+</article>
+{% endblock content %}
