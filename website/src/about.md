@@ -60,7 +60,7 @@ Community banner contributions support the project through a perk for community 
 **Organization:** /tg/Station13  
 **Status:** 501(c)(3) educational nonprofit  
 **EIN:** 33-3857050  
-**Email:** [contact@tgstation13.org]
+**Email:** [contact@tgstation13.org](mailto:contact@tgstation13.org)
 
 Contact us with questions about the nonprofit, its activities, donations, or organizational records. For game rules and moderation matters, use the community forums and the relevant administrative channels.
 
