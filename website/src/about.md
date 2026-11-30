@@ -17,13 +17,21 @@ Playing brings people into the community. Those who want to help shape the proje
 
 ## What we support
 
-**Shared infrastructure.** Game servers, websites, forums, and technical resources give players and contributors a place to participate. The nonprofit supports continuity for these shared resources beyond the involvement of any individual volunteer.
+### Shared infrastructure
 
-**Open-source development.** The game’s source code and development discussions are public. Contributors can examine how existing systems work, propose changes, test their work, and respond to review. The resulting software and creative resources remain available under their respective open-source and content licenses.
+Game servers, websites, forums, and technical resources give players and contributors a place to participate. The nonprofit supports continuity for these shared resources beyond the involvement of any individual volunteer.
 
-**Practical learning.** Community participation offers opportunities to develop skills in programming, debugging, game design, pixel art, mapping, technical writing, and collaboration. Learning happens through working on a real project: reading documentation, experimenting, asking questions, revising contributions, and maintaining work over time.
+### Open-source development
 
-**Community knowledge and participation.** Our wiki documents game systems and development practices. Forums and community channels support discussion, feedback, and coordination. Newsletters record development updates, creative projects, events, and community decisions.
+The game’s source code and development discussions are public. Contributors can examine how existing systems work, propose changes, test their work, and respond to review. The resulting software and creative resources remain available under their respective open-source and content licenses.
+
+### Practical learning
+
+Community participation offers opportunities to develop skills in programming, debugging, game design, pixel art, mapping, technical writing, and collaboration. Learning happens through working on a real project: reading documentation, experimenting, asking questions, revising contributions, and maintaining work over time.
+
+### Community knowledge and participation
+
+Our wiki documents game systems and development practices. Forums and community channels support discussion, feedback, and coordination. Newsletters record development updates, creative projects, events, and community decisions.
 
 ## How the project works
 
@@ -52,6 +60,7 @@ Community banner contributions support the project through a perk for community 
 **Organization:** /tg/Station13  
 **Status:** 501(c)(3) educational nonprofit  
 **EIN:** 33-3857050  
-**Email:** [public organizational email]
+**Email:** [contact@tgstation13.org]
 
 Contact us with questions about the nonprofit, its activities, donations, or organizational records. For game rules and moderation matters, use the community forums and the relevant administrative channels.
+

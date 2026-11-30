@@ -2,8 +2,85 @@
 
 {% block title %}About /tg/Station13{% endblock title %}
 
+{% block head %}
+<style>
+  .AboutPage {
+    color: #eee9e1;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .AboutPage .Newsletter__Body {
+    max-width: 68ch;
+    margin-inline: auto;
+  }
+
+  .AboutPage h1,
+  .AboutPage h2 {
+    color: #ff9900;
+    line-height: 1.3;
+  }
+
+  .AboutPage h1 {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    margin-bottom: 1.25rem;
+  }
+
+  .AboutPage h2 {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #555;
+    margin-bottom: 1rem;
+  }
+
+  .AboutPage h3 {
+    color: #eee9e1;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .AboutPage p {
+    margin-bottom: 1.25rem;
+  }
+
+  .AboutPage a {
+    color: #9ddcff;
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+    transition: none;
+  }
+
+  .AboutPage a:hover,
+  .AboutPage a:focus {
+    color: #fff;
+    background-color: #294354;
+    animation: none;
+    text-shadow: none;
+  }
+
+  .AboutPage a:focus-visible {
+    outline: 2px solid #9ddcff;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .AboutPage ul {
+    padding-left: 1.5rem;
+  }
+
+  .AboutPage li + li {
+    margin-top: 0.65rem;
+  }
+</style>
+{% endblock head %}
+
 {% block content %}
-<article class="Content__Inner Newsletter">
+<article class="Content__Inner Newsletter AboutPage">
   <div class="Newsletter__Body">
     {{ content | safe }}
   </div>
