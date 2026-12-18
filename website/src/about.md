@@ -6,7 +6,7 @@ permalink: /about/
 # About
 /tg/Station13 is a 501(c)(3) educational non-profit supporting the volunteer-led community built around the open source project Space Station 13. Our community is open to the public, ages 18 and older. 
 
-The mission of /tg/ is to maintain the infrastructure and community that provide educational opportunities in software development, online collaboration, and creative work.  As long as the lights stay on, the community can continue to learn, create, and carry the project forward.
+The mission of /tg/Station13 is to maintain the infrastructure and community that provide educational opportunities in software development, online collaboration, and creative work.  As long as the lights stay on, the community can continue to learn, create, and carry the project forward.
 
 ## Game
 Space Station 13 is a paranoia-laden round-based roleplaying game set against the backdrop of a nonsensical, metal death trap masquerading as a space station, with charming spritework designed to represent the sci-fi setting and its dangerous undertones. /tg/Station13 is one branch under the broader Space Station 13 umbrella.
@@ -22,7 +22,7 @@ The work that the 501(c)(3) does can be broken down further.
 The nonprofit supports the physical servers, websites, extensive forums, and much more that allow the community to engage at their leisure. The nonprofit helps ensure that these resources remain available beyond the involvement of any individual volunteer. 
 
 ### Community Driven Development
-/tg/Station13 is but one server in a sea of many. Through open-source development, it maintains its own unique gameplay experience. People can contribute to the ongoing development if they wish. Proposed code changes are publicly accessible and subject to review before they are deployed. Though /tg/ has its own codebase, its software and creative assets are made available under their respective open-source and content licenses.
+/tg/Station13 is but one server in a sea of many. Through open-source development, it maintains its own unique gameplay experience. People can contribute to the ongoing development if they wish. Proposed code changes are publicly accessible and subject to review before they are deployed. Though /tg/Station13 has its own codebase, its software and creative assets are made available under their respective open-source and content licenses.
 
 ### Amateur Professionals
 Though entirely volunteer-driven, the development process incorporates professional practices such as peer review, testing, documentation, and collaborative problem-solving. This allows contributors  to gain real skills in programming, debugging, game design, pixel art, level design, music, sound design, technical writing, documentation, and more. 
