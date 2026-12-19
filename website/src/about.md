@@ -42,11 +42,11 @@ Operators: Maintain the  technical infrastructure.
 Proposed contributions are reviewed for quality, technical suitability, design considerations, and long-term maintenance. Contributors may receive feedback, revise their work, and learn from the review process. Not every proposed contribution is accepted. 
 
 Links:
-[Game servers and community homepage](https://tgstation13.org/)
-[Wiki and learning resources](https://wiki.tgstation13.org/)
-[Source code and contribution guidelines](https://github.com/tgstation/tgstation)
-[Community forums](https://forums.tgstation13.org/)
-[Newsletters and project updates](https://tgstation13.org/newsletters/)
+- [Game servers and community homepage](https://tgstation13.org/)
+- [Wiki and learning resources](https://wiki.tgstation13.org/)
+- [Source code and contribution guidelines](https://github.com/tgstation/tgstation)
+- [Community forums](https://forums.tgstation13.org/)
+- [Newsletters and project updates](https://tgstation13.org/newsletters/)
 
 ## Funding and Transparency
 The nonprofit is sustained by community contributions that fund its infrastructure and ongoing activities. The Open Collective page provides options to contribute. You will also find the financial information such as income, expenses, and the available balance.
