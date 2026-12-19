@@ -35,9 +35,9 @@ The community maintains an extensive wiki for the game’s systems, as well as f
 ## The Project
 The nonprofit’s work supports the physical and human infrastructure that keeps the community going. There are multiple avenues a player can explore, and community members are welcome to pursue more than one area of interest. 
 
-Maintainers: Review code contributions and oversee development of the game.
-Administrators: Enforce game rules and uphold community standards.
-Operators: Maintain the  technical infrastructure.
+- Maintainers: Review code contributions and oversee development of the game.
+- Administrators: Enforce game rules and uphold community standards.
+- Operators: Maintain the  technical infrastructure.
 
 Proposed contributions are reviewed for quality, technical suitability, design considerations, and long-term maintenance. Contributors may receive feedback, revise their work, and learn from the review process. Not every proposed contribution is accepted. 
 
@@ -56,10 +56,10 @@ Community members can also support the nonprofit's work while receiving  a fun p
 [View our finances or contribute through Open Collective](https://opencollective.com/tgstation13) 
 
 ## Contact
-**Organization:** /tg/Station13
-**Status:** 501(c)(3) educational nonprofit
-**EIN:** 33-3857050
-**Email:** [contact@tgstation13.org](mailto:contact@tgstation13.org)
+**Organization:** /tg/Station13  
+**Status:** 501(c)(3) educational nonprofit  
+**EIN:** 33-3857050  
+**Email:** [contact@tgstation13.org](mailto:contact@tgstation13.org)  
 
 Further information about the nonprofit, its organization, and fundraising is available upon request. For more information about the game, check out our wiki and forums.
 
