@@ -62,11 +62,6 @@ in {
 
   programs.nix-ld.enable = true;
 
-  networking.nameservers = [
-    "9.9.9.9"
-    "1.1.1.1"
-  ];
-
   age.secrets.netbird-setup-key.file = ../../../../secrets/netbird-setup-key-staging.age;
   age.secrets.tgs = {
     file = ./secrets/tgs.age;

@@ -18,6 +18,19 @@ in {
   # bring one back.
   networking.hosts.${tg-globals.netbird.address} = [tg-globals.netbird.domain];
 
+  # Lookups go to these, through the exit, and not to what DHCP hands out: a
+  # resolver on the LAN is let past the kill switch and resolves from the
+  # host's own address, and Hetzner's answers only Hetzner's addresses.
+  # resolved's module has NetworkManager hand it each connection's servers,
+  # and NetworkManager's [global-dns] does not stop that: its resolved backend
+  # ignores it.
+  # https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/1.56.0/src/core/dns/nm-dns-systemd-resolved.c
+  networking.networkmanager.dns = lib.mkForce "none";
+  networking.nameservers = [
+    "9.9.9.9"
+    "1.1.1.1"
+  ];
+
   # When NetBird withdraws the exit route, because management stops handing it
   # out or the daemon stops, the uplink's default route takes over and traffic
   # leaves with this host's own address:
