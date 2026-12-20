@@ -43,6 +43,13 @@ resource "netbird_group" "backend" {
   ]
 }
 
+resource "netbird_group" "blockmoths_egress" {
+  name = "Blockmoths Egress"
+  peers = [
+    data.netbird_peer.this["blockmoths"].id,
+  ]
+}
+
 resource "netbird_group" "ci" {
   name = "CI"
 }
@@ -462,5 +469,27 @@ resource "netbird_route" "staging_egress" {
   groups     = [netbird_group.staging_egress.id]
   masquerade = true
   metric     = 9999
+  enabled    = true
+}
+
+# knipp was blockmoths' tailscale exit node, and egress through it keeps terry's
+# address on the hub. bratwurst takes over while knipp is down.
+resource "netbird_route" "blockmoths_egress_knipp" {
+  network_id = "Blockmoths Egress"
+  network    = "0.0.0.0/0"
+  peer       = data.netbird_peer.this["knipp"].id
+  groups     = [netbird_group.blockmoths_egress.id]
+  masquerade = true
+  metric     = 100
+  enabled    = true
+}
+
+resource "netbird_route" "blockmoths_egress_bratwurst" {
+  network_id = "Blockmoths Egress"
+  network    = "0.0.0.0/0"
+  peer       = data.netbird_peer.this["bratwurst"].id
+  groups     = [netbird_group.blockmoths_egress.id]
+  masquerade = true
+  metric     = 200
   enabled    = true
 }
