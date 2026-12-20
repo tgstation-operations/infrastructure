@@ -20,7 +20,8 @@
   gameserverOverlay = "100.13.161.130";
   gamePort = 1337;
   whoamiPort = 80;
-  setupKey = "/run/netbird-test/setup-key";
+  # Somewhere that survives a reboot, as agenix's secrets do.
+  setupKey = "/var/lib/netbird-test/setup-key";
 
   ca = pkgs.runCommand "netbird-test-ca" {nativeBuildInputs = [pkgs.minica];} ''
     mkdir $out
@@ -352,6 +353,23 @@ in
           gameserver.succeed("systemctl restart netbird")
           egress_from("${public.exit1}")
           gameserver.succeed("systemctl stop probe")
+          assert leaks() == 0
+
+      with subtest("a game server that boots while the control plane is down leaks nothing, and joins once it is back"):
+          control_plane = "caddy netbird-management netbird-signal netbird-relay"
+          vpn.succeed(f"systemctl stop {control_plane}")
+          gameserver.shutdown()
+          gameserver.start()
+          gameserver.wait_for_unit("nftables.service")
+          gameserver.wait_for_unit("netbird.service")
+          gameserver.fail("ip link show wt0")
+          gameserver.fail(whoami)
+          gameserver.succeed("nft list chain inet egress output | grep -Eq 'counter packets [1-9]'")
+          assert leaks() == 0
+          vpn.succeed(f"systemctl start {control_plane}")
+          gameserver.wait_until_succeeds("netbird status | grep -q '^Management: Connected'")
+          egress_from("${public.exit1}")
+          internet.wait_until_succeeds("echo hi | nc -N -w 5 ${public.exit1} ${toString gamePort} | grep -Fx ${public.internet}")
           assert leaks() == 0
 
       with subtest("without the kill switch the same withdrawal leaks, and the test sees it"):
