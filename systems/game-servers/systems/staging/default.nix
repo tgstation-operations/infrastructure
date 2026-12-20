@@ -26,6 +26,7 @@
       inherit pkgs config lib;
       age-file = ./secrets/cloudflared.age;
     })
+    ../../modules/egress.nix
     ../../modules/motd.nix
     ../../modules/muffin-button.nix
     ../../modules/tgs
@@ -58,9 +59,6 @@ in {
       cool = 8085;
     };
   };
-
-  # Egress goes through a relay, by NetBird's exit route.
-  services.netbird.useRoutingFeatures = "client";
 
   programs.nix-ld.enable = true;
 
