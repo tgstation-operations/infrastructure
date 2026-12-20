@@ -58,6 +58,7 @@
 in
   pkgs.testers.runNixOSTest ({config, ...}: let
     routerLan = (builtins.head config.nodes.router.networking.interfaces.eth2.ipv4.addresses).address;
+    gameserverLan = config.nodes.gameserver.networking.primaryIPAddress;
 
     exit = name: {
       imports = [../../systems/edge-nodes/base.nix client (onInternet name)];
@@ -175,6 +176,16 @@ in
           internalInterfaces = ["eth2"];
         };
         networking.firewall.filterForward = lib.mkForce false;
+        # Lookups from the game server, as tgsatan's router would answer them.
+        networking.nftables.tables.lan-dns = {
+          family = "inet";
+          content = ''
+            chain input {
+              type filter hook input priority filter - 1; policy accept;
+              ip saddr ${gameserverLan} udp dport 53 counter
+            }
+          '';
+        };
       };
 
       gameserver = {
@@ -353,6 +364,9 @@ in
           gameserver.execute("hping3 --udp --baseport 68 --keep --destport 67 --count 1 ${public.internet}")
           internet.wait_until_succeeds("nft list chain inet leaks input | grep -Eq 'packets [1-9][0-9]* bytes [0-9]+ accept comment \"dhcp\"'", timeout=30)
           assert leaks() == 0
+          # Nor does a lookup reach a resolver on the LAN.
+          gameserver.execute("hping3 --udp --destport 53 --count 1 ${routerLan}")
+          router.succeed("sleep 2; nft list chain inet lan-dns input | grep -q 'counter packets 0 '")
           set_routes(True)
           egress_from("${public.exit1}")
 
