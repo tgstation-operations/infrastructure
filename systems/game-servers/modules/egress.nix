@@ -11,6 +11,11 @@
 in {
   # Egress goes through a relay, by NetBird's exit route.
   services.netbird.useRoutingFeatures = "client";
+  # Not through a tailscale exit node as well. NetBird's own traffic skips its
+  # exit route and would fall into tailscale's, and tailscale's own traffic
+  # would be caught by NetBird's rule, ahead of tailscale's: each mesh would
+  # carry the other, and both went down on blockmoths.
+  services.tailscale.extraSetFlags = lib.mkIf tailscale ["--exit-node="];
 
   # NetBird looks its control plane up through the system resolver, whose
   # queries take the exit route like everything else. With every routing peer
