@@ -1,0 +1,71 @@
+{
+  config,
+  lib,
+  tg-globals,
+  ...
+}: let
+  overlay = config.services.netbird.clients.default.interface;
+  # While tailscale runs here its own traffic passes, and so does its exit
+  # node's, which hides the address as well.
+  tailscale = config.services.tailscale.enable;
+in {
+  # Egress goes through a relay, by NetBird's exit route.
+  services.netbird.useRoutingFeatures = "client";
+
+  # NetBird looks its control plane up through the system resolver, whose
+  # queries take the exit route like everything else. With every routing peer
+  # down they go nowhere, and NetBird could not reach signal or the relay to
+  # bring one back.
+  networking.hosts.${tg-globals.netbird.address} = [tg-globals.netbird.domain];
+
+  # When NetBird withdraws the exit route, because management stops handing it
+  # out or the daemon stops, the uplink's default route takes over and traffic
+  # leaves with this host's own address:
+  # https://docs.netbird.io/manage/network-routes/use-cases/exit-nodes
+  # Only the overlay, NetBird's own traffic, replies, and addresses that are
+  # not on the internet are let past that. NetBird marks everything it sends
+  # itself, WireGuard included:
+  # https://github.com/netbirdio/netbird/blob/v0.82.0/client/net/fwmark.go
+  networking.nftables.tables.egress = {
+    family = "inet";
+    content = let
+      allowed = ''
+        ct direction reply accept
+        ip daddr @not-internet accept
+        ip6 daddr { fe80::/10, ff00::/8 } accept
+        counter reject with icmpx admin-prohibited
+      '';
+    in ''
+      set not-internet {
+        type ipv4_addr
+        flags interval
+        elements = {
+          10.0.0.0/8,
+          100.64.0.0/10,
+          169.254.0.0/16,
+          172.16.0.0/12,
+          192.168.0.0/16,
+          224.0.0.0/4,
+          255.255.255.255,
+        }
+      }
+
+      chain output {
+        type filter hook output priority filter; policy accept;
+        oifname { "lo", "${overlay}" } accept
+        meta mark 0x1bd00 accept
+        ${lib.optionalString tailscale ''
+        oifname "tailscale0" accept
+        meta mark & 0xff0000 == 0x80000 accept
+      ''}
+        ${allowed}
+      }
+
+      chain forward {
+        type filter hook forward priority filter; policy accept;
+        oifname "${overlay}" accept
+        ${allowed}
+      }
+    '';
+  };
+}
