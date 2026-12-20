@@ -1,6 +1,7 @@
 {...}: {
   imports = [
     ../base.nix
+    ../modules/tailscale.nix
   ];
   ## DALLAS - Dallas, Owned by Host
   networking.hostName = "dallas";
