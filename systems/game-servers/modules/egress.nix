@@ -54,6 +54,9 @@ in {
         type filter hook output priority filter; policy accept;
         oifname { "lo", "${overlay}" } accept
         meta mark 0x1bd00 accept
+        # Lease renewals go to the provider's DHCP server by unicast, and
+        # Hetzner's is on the internet.
+        udp sport 68 udp dport 67 accept
         ${lib.optionalString tailscale ''
         oifname "tailscale0" accept
         meta mark & 0xff0000 == 0x80000 accept
