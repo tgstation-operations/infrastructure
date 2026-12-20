@@ -49,6 +49,9 @@ in {
     content = let
       allowed = ''
         ct direction reply accept
+        # A resolver on the LAN, which resolves from the host's own address,
+        # however resolved came to know of it.
+        meta l4proto { tcp, udp } th dport 53 reject with icmpx admin-prohibited
         ip daddr @not-internet accept
         ip6 daddr { fe80::/10, ff00::/8 } accept
         counter reject with icmpx admin-prohibited
