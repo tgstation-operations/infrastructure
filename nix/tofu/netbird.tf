@@ -102,6 +102,13 @@ resource "netbird_group" "staging" {
   ]
 }
 
+resource "netbird_group" "staging_egress" {
+  name = "Staging Egress"
+  peers = [
+    data.netbird_peer.this["wiggle"].id,
+  ]
+}
+
 resource "netbird_group" "tgs_swarm" {
   name = "TGS Swarm"
   peers = [
@@ -443,4 +450,16 @@ resource "netbird_network_router" "tgsatan_egress" {
   masquerade  = true
   metric      = 9999
   enabled     = true
+}
+
+# An exit node: the peers in its groups send everything without a more
+# specific route through warsaw.
+resource "netbird_route" "staging_egress" {
+  network_id = "Staging Egress"
+  network    = "0.0.0.0/0"
+  peer       = data.netbird_peer.this["warsaw"].id
+  groups     = [netbird_group.staging_egress.id]
+  masquerade = true
+  metric     = 9999
+  enabled    = true
 }
