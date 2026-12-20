@@ -25,7 +25,8 @@ rec {
   chicago = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINLoHyAzZYLqehsiIFc06bVbSMWPu9WNy3/pM4UpkaCQ";
   dallas = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBxPsWAhIwv7iaVd2uJCjC/BqZDgXkMEQ5ZfWHESVAyT";
   lemon = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEhC4fn5nBZOw3nnQlvrKjEl/x7ObtSwoB0bCGy5gVkp";
-  edge-nodes-na = [knipp atlanta chicago dallas lemon];
+  vinthill = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBjr9Z04Lv5qFUDV20LcVbuX7dDVEoW1e8O8Jkbcr6vN";
+  edge-nodes-na = [knipp atlanta chicago dallas lemon vinthill];
 
   #  staging
   warsaw = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAendJQ8VvBhnLl5Us7Q/2X9o6LSy8Ec7nXhs1JvLF3k";
