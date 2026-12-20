@@ -1,5 +1,5 @@
 data "netbird_peer" "this" {
-  for_each = toset(["atlanta", "blockmoths", "bratwurst", "chicago", "dachshund", "dallas", "grob", "knipp", "lemon", "tgsatan", "vpn", "warsaw", "wiggle"])
+  for_each = toset(["atlanta", "blockmoths", "bratwurst", "chicago", "dachshund", "dallas", "grob", "knipp", "lemon", "prospekt", "tgsatan", "vpn", "warsaw", "wiggle"])
   name     = each.key
 }
 
@@ -72,12 +72,13 @@ resource "netbird_group" "maria_garage_cluster" {
   ]
 }
 
-# The owner's local login carries no groups to sync, so its device is held here
-# by hand. Authentik admins reach the same access through authentik Admins.
+# The owner's local login carries no groups to sync, so its devices are held
+# here by hand. Authentik admins reach the same access through authentik Admins.
 resource "netbird_group" "operator" {
   name = "Operator"
   peers = [
     data.netbird_peer.this["grob"].id,
+    data.netbird_peer.this["prospekt"].id,
   ]
 }
 
