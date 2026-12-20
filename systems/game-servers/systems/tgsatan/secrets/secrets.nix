@@ -25,4 +25,6 @@ in {
   "tgmc-raw-logs-oidc-reverse-proxy.age".publicKeys = final;
   # tgtts, the token the games send in their Authorization header
   "tgtts-token.age".publicKeys = final;
+  # Superset, as SUPERSET_SECRET_KEY, TG_OAUTH_CLIENT_ID and TG_OAUTH_CLIENT_SECRET lines
+  "superset.age".publicKeys = final;
 }
