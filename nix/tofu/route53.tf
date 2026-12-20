@@ -8,6 +8,7 @@ locals {
   # records belong to the hosted zones and are left to Route53.
   route53_records = {
     "blockmoths.eu A bratwurst"    = { zone = "eu", name = "blockmoths.eu", type = "A", ttl = 300, records = ["159.69.40.186"], set_identifier = "bratwurst", multivalue = true }
+    "blockmoths.eu A dachshund"    = { zone = "eu", name = "blockmoths.eu", type = "A", ttl = 300, records = ["159.69.94.57"], set_identifier = "dachshund", multivalue = true }
     "blockmoths.eu A knipp"        = { zone = "eu", name = "blockmoths.eu", type = "A", ttl = 300, records = ["188.245.253.9"], set_identifier = "knipp", multivalue = true }
     "s3.blockmoths.eu CNAME"       = { zone = "eu", name = "s3.blockmoths.eu", type = "CNAME", ttl = 300, records = ["blockmoths.vpn.tgstation13.org"] }
     "admin.s3.blockmoths.eu CNAME" = { zone = "eu", name = "admin.s3.blockmoths.eu", type = "CNAME", ttl = 300, records = ["blockmoths.vpn.tgstation13.org"] }
