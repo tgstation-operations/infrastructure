@@ -119,13 +119,14 @@ in
           allowedUDPPorts = [53];
         };
         # Anything from the game server's own address, which the router puts
-        # on whatever it lets out.
+        # on whatever it lets out, but for its lease renewals.
         networking.nftables.tables.leaks = {
           family = "inet";
           content = ''
             chain input {
               type filter hook input priority filter - 1; policy accept;
-              ip saddr ${public.router} counter
+              ip saddr ${public.router} udp dport 67 counter accept comment "dhcp"
+              ip saddr ${public.router} counter comment "leak"
             }
           '';
         };
@@ -183,9 +184,11 @@ in
           client
         ];
         virtualisation.vlans = [2];
+        environment.systemPackages = [pkgs.hping];
         networking = {
           defaultGateway = routerLan;
-          nameservers = [public.internet];
+          # The module's resolvers are not on this internet.
+          nameservers = lib.mkForce [public.internet];
         };
         tgstation.haproxy = {
           address = gameserverOverlay;
@@ -228,7 +231,7 @@ in
 
       def leaks():
           out = internet.succeed("nft list chain inet leaks input")
-          match = re.search(r"counter packets (\d+)", out)
+          match = re.search(r'counter packets (\d+) bytes \d+ comment "leak"', out)
           assert match, out
           return int(match.group(1))
 
@@ -344,6 +347,11 @@ in
           gameserver.wait_until_fails("ip route show table 7120 | grep -q '^default'")
           gameserver.fail(whoami)
           gameserver.succeed("nft list chain inet egress output | grep -Eq 'counter packets [1-9]'")
+          assert leaks() == 0
+          # A lease renewal still goes out the uplink, to the provider. Port 68 is
+          # taken here, so the packet is crafted rather than sent from a socket.
+          gameserver.execute("hping3 --udp --baseport 68 --keep --destport 67 --count 1 ${public.internet}")
+          internet.wait_until_succeeds("nft list chain inet leaks input | grep -Eq 'packets [1-9][0-9]* bytes [0-9]+ accept comment \"dhcp\"'", timeout=30)
           assert leaks() == 0
           set_routes(True)
           egress_from("${public.exit1}")
