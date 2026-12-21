@@ -63,13 +63,13 @@ in {
       "syslog.ident" = "phpfpm";
       "error_log" = "syslog";
     };
-    phpOptions = ''
-      log_errors = On
-      error_log = syslog
-      variables_order = EGPCS
-      post_max_size = 10M
-      upload_max_filesize = 10M
-    '';
+    phpOptions = {
+      log_errors = "On";
+      error_log = "syslog";
+      variables_order = "EGPCS";
+      post_max_size = "10M";
+      upload_max_filesize = "10M";
+    };
     pools = {
       php-caddy = {
         user = "php-caddy";
