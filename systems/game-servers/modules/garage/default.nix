@@ -21,6 +21,12 @@ in {
   ];
   age.secrets.garage.file = ../../secrets/garage.age;
 
+  # nixpkgs 26.11 marks Garage 1 end of life. Garage 2 has every node stopped
+  # and restarted on it at once, after a metadata snapshot, so moving to it is a
+  # migration of its own:
+  # https://garagehq.deuxfleurs.fr/documentation/working-documents/migration-2/
+  nixpkgs.config.permittedInsecurePackages = ["garage-1.3.1"];
+
   services = {
     garage = {
       enable = true;
