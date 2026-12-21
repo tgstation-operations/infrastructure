@@ -29,7 +29,6 @@ in {
     defaults = {
       dnsProvider = "cloudflare";
       email = "acme@tgstation13.org";
-      dnsPropagationCheck = true;
       credentialFiles = {
         "CF_DNS_API_TOKEN_FILE" = config.age.secrets.cloudflare-api.path;
       };
