@@ -15,7 +15,9 @@
       allowed-hosts = [
         "attic.tgstation13.org"
       ];
-      database.url = lib.mkForce "postgresql://${config.services.atticd.user}?host=/run/postgresql/";
+      # sqlx 0.9 builds whoami without its std feature, so a URL that names no
+      # user connects as "anonymous", which peer authentication refuses.
+      database.url = lib.mkForce "postgresql://${config.services.atticd.user}?host=/run/postgresql/&user=${config.services.atticd.user}";
       storage = {
         type = "s3";
         region = "garage";
