@@ -1,5 +1,6 @@
 {
   config,
+  pkgs,
   tg-globals,
   ...
 }: let
@@ -79,6 +80,7 @@ in {
     php-caddy = {
       user = "php-caddy";
       group = "caddy";
+      phpPackage = pkgs.php84;
       settings = {
         "pm" = "dynamic";
         "pm.max_children" = 75;
