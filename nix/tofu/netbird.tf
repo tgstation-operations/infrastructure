@@ -127,9 +127,9 @@ resource "netbird_group" "tgsatan_egress" {
 resource "netbird_group" "tgs_swarm" {
   name = "TGS Swarm"
   peers = [
-    data.netbird_peer.this["tgsatan"].id,
-    data.netbird_peer.this["blockmoths"].id,
     data.netbird_peer.this["wiggle"].id,
+    data.netbird_peer.this["blockmoths"].id,
+    data.netbird_peer.this["tgsatan"].id,
   ]
 }
 
