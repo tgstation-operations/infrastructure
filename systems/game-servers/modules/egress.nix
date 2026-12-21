@@ -23,6 +23,15 @@ in {
   # bring one back.
   networking.hosts.${tg-globals.netbird.address} = [tg-globals.netbird.domain];
 
+  # The exit carries packets of up to 1280 bytes and drops larger ones without
+  # a word, so QUIC's first packets, a little larger, never arrive and
+  # cloudflared's tunnels never connect. TCP sizes itself from the overlay.
+  systemd.services = lib.mapAttrs' (name: _:
+    lib.nameValuePair "cloudflared-tunnel-${name}" {
+      environment.TUNNEL_TRANSPORT_PROTOCOL = "http2";
+    })
+  config.services.cloudflared.tunnels;
+
   # Lookups go to these, through the exit, and not to what DHCP hands out: a
   # resolver on the LAN is let past the kill switch and resolves from the
   # host's own address, and Hetzner's answers only Hetzner's addresses.
