@@ -23,5 +23,6 @@ in {
     haproxy = import ./tests/haproxy.nix {inherit pkgs;};
     mariadb-dump = import ./tests/mariadb-dump.nix {inherit pkgs;};
     netbird-egress = import ./tests/netbird-egress.nix {inherit pkgs inputs;};
+    superset = import ./tests/superset.nix {inherit pkgs;};
   };
 }

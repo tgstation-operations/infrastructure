@@ -93,6 +93,7 @@
     ./modules/motd
     ./modules/nvidia.nix
     ./modules/redbot.nix
+    ./modules/superset
   ];
 in {
   networking.hostName = "tgsatan";

@@ -107,6 +107,7 @@
       "haproxy"
       "mariadb-dump"
       "netbird-egress"
+      "superset"
     ]);
 
   count = tier:
