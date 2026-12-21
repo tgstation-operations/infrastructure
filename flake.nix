@@ -66,7 +66,8 @@
     };
     authentik-nix = {
       url = "github:nix-community/authentik-nix?rev=48ddf622759f590470b69374fd999f08de96d190";
-      # add this follows back when we bump nixpkgs
+      # On nixos-26.11 aws-lc-sys links the system's aws-lc, which this
+      # revision's authentik-rust does not take; authentik-nix 2b6fe5d does.
       # inputs.nixpkgs.follows = "nixpkgs";
     };
     # lix-module = {
