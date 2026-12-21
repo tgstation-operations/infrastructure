@@ -54,8 +54,9 @@
     impermanence.url = "github:nix-community/impermanence";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     colmena = {
-      url = "github:zhaofengli/colmena/5fdd743a11e7291bd8ac1e169d62ba6156c99be4";
+      url = "github:nix-community/colmena/30050b76bbb86fa1e7ef91aed7e80521ab700f4e";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.stable.follows = "nixpkgs";
     };
     fenix = {
       # TGS builds the games' Rust libraries with this toolchain on every
