@@ -117,6 +117,13 @@ resource "netbird_group" "staging_egress" {
   ]
 }
 
+resource "netbird_group" "tgsatan_egress" {
+  name = "TGSatan Egress"
+  peers = [
+    data.netbird_peer.this["tgsatan"].id,
+  ]
+}
+
 resource "netbird_group" "tgs_swarm" {
   name = "TGS Swarm"
   peers = [
@@ -489,6 +496,29 @@ resource "netbird_route" "blockmoths_egress_bratwurst" {
   network    = "0.0.0.0/0"
   peer       = data.netbird_peer.this["bratwurst"].id
   groups     = [netbird_group.blockmoths_egress.id]
+  masquerade = true
+  metric     = 200
+  enabled    = true
+}
+
+# chicago, in no record of tgsatan.us, carries tgsatan's egress until a relay
+# replaces it. lemon, tgsatan's tailscale exit node before, takes over while
+# chicago is down.
+resource "netbird_route" "tgsatan_egress_chicago" {
+  network_id = "TGSatan Egress"
+  network    = "0.0.0.0/0"
+  peer       = data.netbird_peer.this["chicago"].id
+  groups     = [netbird_group.tgsatan_egress.id]
+  masquerade = true
+  metric     = 100
+  enabled    = true
+}
+
+resource "netbird_route" "tgsatan_egress_lemon" {
+  network_id = "TGSatan Egress"
+  network    = "0.0.0.0/0"
+  peer       = data.netbird_peer.this["lemon"].id
+  groups     = [netbird_group.tgsatan_egress.id]
   masquerade = true
   metric     = 200
   enabled    = true
