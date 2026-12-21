@@ -105,6 +105,8 @@
       "tgstation-server"
       "byond-authentication-bridge"
       "haproxy"
+      "mariadb-dump"
+      "netbird-egress"
     ]);
 
   count = tier:
