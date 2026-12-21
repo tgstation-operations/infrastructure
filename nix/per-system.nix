@@ -22,5 +22,6 @@ in {
     byond-authentication-bridge = import ./tests/byond-authentication-bridge.nix {inherit pkgs;};
     haproxy = import ./tests/haproxy.nix {inherit pkgs;};
     mariadb-dump = import ./tests/mariadb-dump.nix {inherit pkgs;};
+    netbird-egress = import ./tests/netbird-egress.nix {inherit pkgs inputs;};
   };
 }

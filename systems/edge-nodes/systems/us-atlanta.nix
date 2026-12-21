@@ -1,6 +1,7 @@
 {...}: {
   imports = [
     ../base.nix
+    ../modules/tailscale.nix
   ];
   ## ATLANTA - Atlanta GA. Owned by host
   networking.hostName = "atlanta";

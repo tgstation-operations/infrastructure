@@ -1,14 +1,9 @@
-{
-  lib,
-  modulesPath,
-  ...
-}: {
+{modulesPath, ...}: {
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
     ../../modules/fail2ban.nix
     ../../modules/openssh.nix
     ../../modules/colmena_ci.nix
-    ./modules/tailscale.nix
     ../../modules/netbird.nix
   ];
 
@@ -20,7 +15,6 @@
     iifname "wt0" oifname != "wt0" accept
   '';
 
-  services.tailscale.useRoutingFeatures = lib.mkForce "server";
   age.secrets.netbird-setup-key.file = ../../secrets/netbird-setup-key-relay.age;
 
   nix.settings = {

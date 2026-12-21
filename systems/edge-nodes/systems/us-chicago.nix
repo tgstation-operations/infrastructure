@@ -1,6 +1,7 @@
 {...}: {
   imports = [
     ../base.nix
+    ../modules/tailscale.nix
   ];
   ## CHICAGO - Chicago IL. Owned by Host
   networking.hostName = "chicago";

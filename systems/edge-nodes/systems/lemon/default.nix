@@ -6,6 +6,7 @@
 }: {
   imports = [
     ../../base.nix
+    ../../modules/tailscale.nix
     ../../../../modules/maria.nix
     ../../../../modules/restic.nix
     ../../../../modules/postgres.nix

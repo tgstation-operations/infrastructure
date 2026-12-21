@@ -1,6 +1,7 @@
 {...}: {
   imports = [
     ../base.nix
+    ../modules/tailscale.nix
     ../disko-hetzner-arm-uefi.nix
   ];
   ## KNIPP - Nuremberg, Germany. Owned by Mothblocks

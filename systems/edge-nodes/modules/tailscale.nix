@@ -1,4 +1,8 @@
-{config, ...}: {
+{
+  config,
+  lib,
+  ...
+}: {
   imports = [
     ../../../modules/tailscale.nix
   ];
@@ -9,6 +13,6 @@
     extraUpFlags = [
       "--advertise-exit-node" # make sure we can use any relay we want as an exit node
     ];
-    useRoutingFeatures = "server";
+    useRoutingFeatures = lib.mkForce "server";
   };
 }
