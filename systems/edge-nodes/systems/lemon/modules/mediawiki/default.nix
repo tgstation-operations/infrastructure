@@ -34,6 +34,13 @@ in {
         url = "https://releases.wikimedia.org/mediawiki/${lib.versions.majorMinor version}/mediawiki-${version}.tar.gz";
         hash = "sha256-VuCn/i/3jlC5yHs9WJ8tjfW8qwAY5FSypKI5yFhr2O4=";
       };
+      # nixpkgs patches its own release, whose installer moved to
+      # includes/Installer; this one keeps it in includes/installer.
+      patches = [];
+      postPatch = ''
+        substituteInPlace includes/installer/CliInstaller.php \
+          --replace-fail '$vars = Installer::getExistingLocalSettings();' '$vars = null;'
+      '';
       postInstall =
         (
           if old ? "postInstall"
