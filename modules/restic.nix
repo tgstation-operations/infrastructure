@@ -20,7 +20,7 @@
         "rclone.args=\"serve restic --stdio\""
       ];
       rcloneConfig.type = "b2";
-      repository = "rclone:b2:tg-backups-demo/restic";
+      repository = "rclone:b2:tgstation-backups-restic/restic";
       paths = [
         "/persist"
       ];
