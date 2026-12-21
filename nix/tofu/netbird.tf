@@ -1,5 +1,5 @@
 data "netbird_peer" "this" {
-  for_each = toset(["atlanta", "blockmoths", "bratwurst", "chicago", "dachshund", "dallas", "grob", "knipp", "lemon", "tgsatan", "vpn", "warsaw", "wiggle"])
+  for_each = toset(["atlanta", "blockmoths", "bratwurst", "chicago", "dachshund", "dallas", "grob", "knipp", "lemon", "prospekt", "tgsatan", "vpn", "warsaw", "wiggle"])
   name     = each.key
 }
 
@@ -43,6 +43,13 @@ resource "netbird_group" "backend" {
   ]
 }
 
+resource "netbird_group" "blockmoths_egress" {
+  name = "Blockmoths Egress"
+  peers = [
+    data.netbird_peer.this["blockmoths"].id,
+  ]
+}
+
 resource "netbird_group" "ci" {
   name = "CI"
 }
@@ -72,12 +79,13 @@ resource "netbird_group" "maria_garage_cluster" {
   ]
 }
 
-# The owner's local login carries no groups to sync, so its device is held here
-# by hand. Authentik admins reach the same access through authentik Admins.
+# The owner's local login carries no groups to sync, so its devices are held
+# here by hand. Authentik admins reach the same access through authentik Admins.
 resource "netbird_group" "operator" {
   name = "Operator"
   peers = [
     data.netbird_peer.this["grob"].id,
+    data.netbird_peer.this["prospekt"].id,
   ]
 }
 
@@ -102,12 +110,26 @@ resource "netbird_group" "staging" {
   ]
 }
 
+resource "netbird_group" "staging_egress" {
+  name = "Staging Egress"
+  peers = [
+    data.netbird_peer.this["wiggle"].id,
+  ]
+}
+
+resource "netbird_group" "tgsatan_egress" {
+  name = "TGSatan Egress"
+  peers = [
+    data.netbird_peer.this["tgsatan"].id,
+  ]
+}
+
 resource "netbird_group" "tgs_swarm" {
   name = "TGS Swarm"
   peers = [
-    data.netbird_peer.this["tgsatan"].id,
-    data.netbird_peer.this["blockmoths"].id,
     data.netbird_peer.this["wiggle"].id,
+    data.netbird_peer.this["blockmoths"].id,
+    data.netbird_peer.this["tgsatan"].id,
   ]
 }
 
@@ -443,4 +465,61 @@ resource "netbird_network_router" "tgsatan_egress" {
   masquerade  = true
   metric      = 9999
   enabled     = true
+}
+
+# An exit node: the peers in its groups send everything without a more
+# specific route through warsaw.
+resource "netbird_route" "staging_egress" {
+  network_id = "Staging Egress"
+  network    = "0.0.0.0/0"
+  peer       = data.netbird_peer.this["warsaw"].id
+  groups     = [netbird_group.staging_egress.id]
+  masquerade = true
+  metric     = 9999
+  enabled    = true
+}
+
+# knipp was blockmoths' tailscale exit node, and egress through it keeps terry's
+# address on the hub. bratwurst takes over while knipp is down.
+resource "netbird_route" "blockmoths_egress_knipp" {
+  network_id = "Blockmoths Egress"
+  network    = "0.0.0.0/0"
+  peer       = data.netbird_peer.this["knipp"].id
+  groups     = [netbird_group.blockmoths_egress.id]
+  masquerade = true
+  metric     = 100
+  enabled    = true
+}
+
+resource "netbird_route" "blockmoths_egress_bratwurst" {
+  network_id = "Blockmoths Egress"
+  network    = "0.0.0.0/0"
+  peer       = data.netbird_peer.this["bratwurst"].id
+  groups     = [netbird_group.blockmoths_egress.id]
+  masquerade = true
+  metric     = 200
+  enabled    = true
+}
+
+# chicago, in no record of tgsatan.us, carries tgsatan's egress until a relay
+# replaces it. lemon, tgsatan's tailscale exit node before, takes over while
+# chicago is down.
+resource "netbird_route" "tgsatan_egress_chicago" {
+  network_id = "TGSatan Egress"
+  network    = "0.0.0.0/0"
+  peer       = data.netbird_peer.this["chicago"].id
+  groups     = [netbird_group.tgsatan_egress.id]
+  masquerade = true
+  metric     = 100
+  enabled    = true
+}
+
+resource "netbird_route" "tgsatan_egress_lemon" {
+  network_id = "TGSatan Egress"
+  network    = "0.0.0.0/0"
+  peer       = data.netbird_peer.this["lemon"].id
+  groups     = [netbird_group.tgsatan_egress.id]
+  masquerade = true
+  metric     = 200
+  enabled    = true
 }

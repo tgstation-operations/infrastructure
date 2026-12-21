@@ -21,6 +21,12 @@
       # The module overwrites only the keys it is given in the daemon's
       # config.json, so a host where DNS was once disabled keeps it disabled.
       config.DisableDNS = false;
+      # NetBird's default of 1280 is too small for QUIC's first packets. 1350,
+      # with WireGuard's 60 bytes, fits the 1500 every host's uplink carries,
+      # and above 1280 NetBird relays over WebSocket rather than in QUIC
+      # datagrams:
+      # https://github.com/netbirdio/netbird/blob/v0.82.0/shared/relay/client/dialers_generic.go
+      config.MTU = 1350;
     };
   };
 

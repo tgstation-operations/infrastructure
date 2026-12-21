@@ -41,6 +41,7 @@
       inherit pkgs config lib netbirdIPv4;
       enable-webui = false;
     })
+    ../../modules/egress.nix
     ../../modules/motd.nix
     ../../modules/muffin-button.nix
     ../../modules/docker.nix
@@ -72,9 +73,6 @@ in {
       cool = 8085;
     };
   };
-
-  # Egress goes through a relay, by NetBird's exit route.
-  services.netbird.useRoutingFeatures = "client";
 
   # The exit route takes everything the main table has no more specific route
   # for, replies to connections on the public address included, which would

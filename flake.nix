@@ -115,6 +115,8 @@
       };
       netbird = {
         domain = "netbird.tgstation13.org";
+        # vpn's public address, where the domain points
+        address = "144.202.94.16";
         dns-domain = "tg.internal";
       };
     };
