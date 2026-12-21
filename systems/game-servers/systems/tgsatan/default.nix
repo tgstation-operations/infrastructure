@@ -26,6 +26,7 @@
       inherit pkgs config lib netbirdIPv4;
       enable-webui = true;
     })
+    ../../modules/egress.nix
     ../../modules/motd.nix
     ../../modules/muffin-button.nix
     ../../modules/rollback-root.nix
@@ -131,9 +132,6 @@ in {
   systemd.services.tgtts.restartTriggers = [(builtins.hashFile "sha256" config.age.secrets.tgtts-token.file)];
   # The games on the rest of the swarm reach tgtts over NetBird.
   networking.firewall.interfaces.wt0.allowedTCPPorts = [config.tgstation.tts.port];
-
-  # Egress goes through a relay, by NetBird's exit route.
-  services.netbird.useRoutingFeatures = "client";
 
   programs.nix-ld.enable = true;
 
