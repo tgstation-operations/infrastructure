@@ -89,7 +89,10 @@ in {
       "/run/mysqld:/run/mysqld"
       "${dirOf config.services.redis.servers.superset.unixSocket}:/run/redis-superset"
     ];
-    extraOptions = ["--network=host"];
+    # The image's health check runs once at start, before gunicorn listens,
+    # and its failed transient unit fails the switch. systemd supervises the
+    # container already.
+    extraOptions = ["--network=host" "--no-healthcheck"];
   };
   systemd.services.podman-superset = {
     after = ["mysql.service" "redis-superset.service"];
