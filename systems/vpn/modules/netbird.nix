@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   inputs,
   pkgs-unstable,
   tg-globals,
@@ -14,16 +13,12 @@
   relay = config.services.netbird.relay;
   secret = name: {_secret = config.age.secrets.${name}.path;};
   unstableModules = "${inputs.nixpkgs-unstable}/nixos/modules/services/networking/netbird";
-  relayModule = import "${unstableModules}/netbird-relay.nix";
 in {
   # The server runs nixpkgs-unstable's NetBird, and the dashboard module has to
   # template the placeholders its package ships, so the modules come from there.
   disabledModules = ["services/networking/netbird/server.nix"];
   imports = [
     "${unstableModules}/server.nix"
-    # Without its manual page, whose anchors 26.05's manual has no redirects
-    # for and refuses to build.
-    (lib.setFunctionArgs (args: removeAttrs (relayModule args) ["meta"]) (lib.functionArgs relayModule))
   ];
 
   age.secrets = {

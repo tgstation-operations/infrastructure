@@ -32,7 +32,6 @@ in {
     defaults = {
       dnsProvider = "cloudflare";
       email = "acme@tgstation13.org";
-      dnsPropagationCheck = true;
       credentialFiles = {
         "CF_DNS_API_TOKEN_FILE" = config.age.secrets.cloudflare-api.path;
       };
@@ -64,13 +63,13 @@ in {
       "syslog.ident" = "phpfpm";
       "error_log" = "syslog";
     };
-    phpOptions = ''
-      log_errors = On
-      error_log = syslog
-      variables_order = EGPCS
-      post_max_size = 10M
-      upload_max_filesize = 10M
-    '';
+    phpOptions = {
+      log_errors = "On";
+      error_log = "syslog";
+      variables_order = "EGPCS";
+      post_max_size = "10M";
+      upload_max_filesize = "10M";
+    };
     pools = {
       php-caddy = {
         user = "php-caddy";

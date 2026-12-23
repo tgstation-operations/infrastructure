@@ -1,5 +1,6 @@
 {
   config,
+  pkgs,
   tg-globals,
   ...
 }: let
@@ -29,7 +30,6 @@ in {
     defaults = {
       dnsProvider = "cloudflare";
       email = "acme@tgstation13.org";
-      dnsPropagationCheck = true;
       credentialFiles = {
         "CF_DNS_API_TOKEN_FILE" = config.age.secrets.cloudflare-api.path;
       };
@@ -80,6 +80,7 @@ in {
     php-caddy = {
       user = "php-caddy";
       group = "caddy";
+      phpPackage = pkgs.php84;
       settings = {
         "pm" = "dynamic";
         "pm.max_children" = 75;

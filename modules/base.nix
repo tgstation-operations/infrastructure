@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   imports = [
     ./node-exporter.nix
     ./systemd-exporter.nix
@@ -63,6 +67,9 @@
   networking.firewall.enable = true;
   networking.firewall.rejectPackets = true;
   networking.firewall.filterForward = true;
+  # Strict, as it was before NixOS 26.11 made "loose" the default. A host whose
+  # tailscale routes as a client loosens it itself.
+  networking.firewall.checkReversePath = lib.mkDefault true;
 
   security.apparmor.enable = true;
 

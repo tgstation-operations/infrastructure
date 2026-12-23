@@ -12,7 +12,7 @@
     ];
   };
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable-small";
     nixpkgs-headscale.url = "github:nixos/nixpkgs/9807714d6944a957c2e036f84b0ff8caf9930bc0";
     agenix = {
@@ -54,8 +54,9 @@
     impermanence.url = "github:nix-community/impermanence";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     colmena = {
-      url = "github:zhaofengli/colmena/5fdd743a11e7291bd8ac1e169d62ba6156c99be4";
+      url = "github:nix-community/colmena/30050b76bbb86fa1e7ef91aed7e80521ab700f4e";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.stable.follows = "nixpkgs";
     };
     fenix = {
       # TGS builds the games' Rust libraries with this toolchain on every
@@ -65,7 +66,8 @@
     };
     authentik-nix = {
       url = "github:nix-community/authentik-nix?rev=48ddf622759f590470b69374fd999f08de96d190";
-      # add this follows back when we bump nixpkgs
+      # On nixos-26.11 aws-lc-sys links the system's aws-lc, which this
+      # revision's authentik-rust does not take; authentik-nix 2b6fe5d does.
       # inputs.nixpkgs.follows = "nixpkgs";
     };
     # lix-module = {
