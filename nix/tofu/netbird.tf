@@ -1,5 +1,5 @@
 data "netbird_peer" "this" {
-  for_each = toset(["atlanta", "blockmoths", "bratwurst", "chicago", "dachshund", "dallas", "grob", "knipp", "lemon", "prospekt", "statbus", "tgsatan", "vpn", "warsaw", "wiggle"])
+  for_each = toset(["atlanta", "blockmoths", "bratwurst", "chicago", "dachshund", "dallas", "grob", "knipp", "lemon", "prospekt", "statbus", "tgsatan", "vinthill", "vpn", "warsaw", "wiggle"])
   name     = each.key
 }
 
@@ -101,6 +101,7 @@ resource "netbird_group" "relay" {
     data.netbird_peer.this["bratwurst"].id,
     data.netbird_peer.this["dachshund"].id,
     data.netbird_peer.this["knipp"].id,
+    data.netbird_peer.this["vinthill"].id,
   ]
 }
 
@@ -142,6 +143,7 @@ resource "netbird_group" "us_relay" {
     data.netbird_peer.this["dallas"].id,
     data.netbird_peer.this["atlanta"].id,
     data.netbird_peer.this["chicago"].id,
+    data.netbird_peer.this["vinthill"].id,
   ]
 }
 
