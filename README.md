@@ -16,6 +16,7 @@ tgsatan - the foundation
 - chicago, dallas, atlanta, warsaw (scriptis, vultr relays) - to be migrated to ovh under the foundation
 - wiggle - riggle (magic??)
 - knipp,daschund,bratwurst - the foundation (hetzner vm relays)
+- vinthill - the foundation (ovh vps relay)
 
 The rest are org owned.
 

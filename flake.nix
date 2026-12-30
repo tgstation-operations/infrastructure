@@ -201,6 +201,24 @@
         ];
     };
 
+    vinthill = {
+      deployment = {
+        targetHost = "vinthill.tg.internal";
+        targetUser = "deploy";
+        tags = [
+          "relay-amd64"
+        ];
+      };
+      imports =
+        flakeModules
+        ++ [
+          inputs.impermanence.nixosModules.impermanence
+          (import ./modules/base.nix)
+          (import ./modules/users)
+          (import ./systems/edge-nodes/systems/us-vinthill.nix)
+        ];
+    };
+
     blockmoths = {
       deployment = {
         targetHost = "blockmoths.tg.internal";
@@ -331,6 +349,7 @@
         vpn
         chicago
         atlanta
+        vinthill
         blockmoths
         wiggle
         warsaw
