@@ -505,17 +505,22 @@ resource "netbird_route" "blockmoths_egress_bratwurst" {
   enabled    = true
 }
 
-# chicago, in no record of tgsatan.us, carries tgsatan's egress until a relay
-# replaces it. lemon, tgsatan's tailscale exit node before, takes over while
-# chicago is down.
-resource "netbird_route" "tgsatan_egress_chicago" {
+# vinthill carries tgsatan's egress, and with it the address the hub lists for
+# tgsatan's games. lemon, tgsatan's tailscale exit node before, takes over
+# while vinthill is down.
+resource "netbird_route" "tgsatan_egress_vinthill" {
   network_id = "TGSatan Egress"
   network    = "0.0.0.0/0"
-  peer       = data.netbird_peer.this["chicago"].id
+  peer       = data.netbird_peer.this["vinthill"].id
   groups     = [netbird_group.tgsatan_egress.id]
   masquerade = true
   metric     = 100
   enabled    = true
+}
+
+moved {
+  from = netbird_route.tgsatan_egress_chicago
+  to   = netbird_route.tgsatan_egress_vinthill
 }
 
 resource "netbird_route" "tgsatan_egress_lemon" {
