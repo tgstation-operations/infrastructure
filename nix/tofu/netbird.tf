@@ -1,5 +1,5 @@
 data "netbird_peer" "this" {
-  for_each = toset(["atlanta", "blockmoths", "bratwurst", "chicago", "dachshund", "dallas", "grob", "knipp", "lemon", "prospekt", "tgsatan", "vpn", "warsaw", "wiggle"])
+  for_each = toset(["atlanta", "blockmoths", "bratwurst", "chicago", "dachshund", "dallas", "grob", "knipp", "lemon", "prospekt", "statbus", "tgsatan", "vpn", "warsaw", "wiggle"])
   name     = each.key
 }
 
@@ -40,6 +40,7 @@ resource "netbird_group" "backend" {
     data.netbird_peer.this["lemon"].id,
     data.netbird_peer.this["blockmoths"].id,
     data.netbird_peer.this["tgsatan"].id,
+    data.netbird_peer.this["statbus"].id,
   ]
 }
 
@@ -76,6 +77,7 @@ resource "netbird_group" "maria_garage_cluster" {
   peers = [
     data.netbird_peer.this["blockmoths"].id,
     data.netbird_peer.this["tgsatan"].id,
+    data.netbird_peer.this["statbus"].id,
   ]
 }
 
