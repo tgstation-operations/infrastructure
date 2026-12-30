@@ -14,8 +14,7 @@ locals {
     "admin.s3.blockmoths.eu CNAME" = { zone = "eu", name = "admin.s3.blockmoths.eu", type = "CNAME", ttl = 300, records = ["blockmoths.vpn.tgstation13.org"] }
     "s3-web.blockmoths.eu CNAME"   = { zone = "eu", name = "s3-web.blockmoths.eu", type = "CNAME", ttl = 300, records = ["blockmoths.vpn.tgstation13.org"] }
     "tgs.blockmoths.eu A"          = { zone = "eu", name = "tgs.blockmoths.eu", type = "A", ttl = 300, records = ["100.13.184.17"] }
-    "tgsatan.us A Atlanta"         = { zone = "us", name = "tgsatan.us", type = "A", ttl = 300, records = ["155.138.214.204"], set_identifier = "Atlanta", geoproximity = { latitude = "33.75", longitude = "-84.38", bias = 0 } }
-    "tgsatan.us A Dallas"          = { zone = "us", name = "tgsatan.us", type = "A", ttl = 300, records = ["108.61.222.116"], set_identifier = "Dallas", geoproximity = { latitude = "32.77", longitude = "-96.80", bias = 0 } }
+    "tgsatan.us A VintHill"        = { zone = "us", name = "tgsatan.us", type = "A", ttl = 300, records = ["15.204.204.187"], set_identifier = "VintHill", geoproximity = { latitude = "38.75", longitude = "-77.67", bias = 0 } }
     "s3.tgsatan.us CNAME"          = { zone = "us", name = "s3.tgsatan.us", type = "CNAME", ttl = 300, records = ["tgsatan.vpn.tgstation13.org"] }
     "admin.s3.tgsatan.us CNAME"    = { zone = "us", name = "admin.s3.tgsatan.us", type = "CNAME", ttl = 300, records = ["tgsatan.vpn.tgstation13.org"] }
     "s3-web.tgsatan.us CNAME"      = { zone = "us", name = "s3-web.tgsatan.us", type = "CNAME", ttl = 300, records = ["tgsatan.vpn.tgstation13.org"] }

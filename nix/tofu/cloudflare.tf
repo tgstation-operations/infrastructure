@@ -67,6 +67,7 @@ locals {
     "terry-logs CNAME"                                  = { name = "terry-logs", type = "CNAME", content = "276b7e4a-f91c-4b23-8060-78a0a1542e8d.cfargotunnel.com", proxied = true }
     "tgmc CNAME"                                        = { name = "tgmc", type = "CNAME", content = "tgsatan.us.tgstation13.org" }
     "tts CNAME"                                         = { name = "tts", type = "CNAME", content = "tgsatan.vpn.tgstation13.org" }
+    "vinthill A"                                        = { name = "vinthill", type = "A", content = "15.204.204.187" }
     "vpn A"                                             = { name = "vpn", type = "A", content = "144.202.94.16" }
     "blockmoths.vpn A"                                  = { name = "blockmoths.vpn", type = "A", content = "100.13.184.17" }
     "tgsatan.vpn A"                                     = { name = "tgsatan.vpn", type = "A", content = "100.13.161.130" }
