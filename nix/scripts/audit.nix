@@ -102,6 +102,7 @@
     ]
     ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 (map vmTest [
       "rollback-root"
+      "rollback-root-btrfs"
       "tgstation-server"
       "byond-authentication-bridge"
       "haproxy"
