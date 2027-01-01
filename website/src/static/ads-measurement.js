@@ -4,6 +4,21 @@
   const TAG_ID = "AW-18648870383";
   const CONVERSION_ID = "AW-18648870383/_PKTCIqM9tEdEO_bvLxF";
   const CONSENT_KEY = "tg-ads-consent-v1";
+  const CONSENT_VERSION = 2;
+  const REPO = "https://github.com/tgstation/tgstation";
+  const CONTRIBUTION_ID = "AW-18648870383/2O5sCIrm8NgdEO_bvLxF";
+
+  // Use the full send_to value for each action once it is configured.
+  const destinations = new Map([
+    ["https://www.byond.com/download", "AW-18648870383/HmSPCI3m8NgdEO_bvLxF"],
+    ["https://discord.gg/tg13", "AW-18648870383/K6NLCIjn8NgdEO_bvLxF"],
+    ["https://forums.tgstation13.org", "AW-18648870383/bvjnCIvn8NgdEO_bvLxF"],
+    [REPO, "AW-18648870383/DmMlCOjn8NgdEO_bvLxF"],
+    [`${REPO}/blob/master/.github/CONTRIBUTING.md`, CONTRIBUTION_ID],
+    [`${REPO}/issues`, CONTRIBUTION_ID],
+    ["https://opencollective.com/tgstation13", "AW-18648870383/6IfCCOvn8NgdEO_bvLxF"],
+    ["https://wiki.tgstation13.org", "AW-18648870383/F-bqCO7n8NgdEO_bvLxF"]
+  ]);
 
   const denied = {
     ad_storage: "denied",
@@ -29,7 +44,11 @@
   // Restore the visitor's previous preference.
   try {
     const saved = JSON.parse(localStorage.getItem(CONSENT_KEY));
-    consent = saved?.choice ?? null;
+    if (saved?.choice === "denied") {
+      consent = "denied";
+    } else if (saved?.choice === "granted" && saved.version === CONSENT_VERSION) {
+      consent = "granted";
+    }
   } catch {
     // Measurement remains disabled if storage is unavailable.
   }
@@ -41,7 +60,7 @@
       localStorage.setItem(CONSENT_KEY, JSON.stringify({
         choice,
         timestamp: new Date().toISOString(),
-        version: 1
+        version: CONSENT_VERSION
       }));
       return true;
     } catch {
@@ -132,20 +151,29 @@
     prompt.hidden = !prompt.hidden;
   });
 
-  // Track existing server cards without modifying their links
-  // or interfering with BYOND's native protocol handling.
-  document.addEventListener("click", (event) => {
+  // Measure link clicks without changing how the links open.
+  function trackClick(event) {
     if (consent !== "granted" || !tagLoaded) return;
     if (!(event.target instanceof Element)) return;
+    if (event.button !== (event.type === "auxclick" ? 1 : 0)) return;
 
-    const server = event.target.closest(
-      'a.Server[href^="byond://"]'
-    );
+    const link = event.target.closest("a[href]");
+    if (!link?.closest(".Header__Nav, .About__Links, .AboutPage, .Servers")) return;
 
-    if (!server) return;
+    const destination = link.origin === "https://wiki.tgstation13.org"
+      ? link.origin
+      : link.origin + link.pathname.replace(/\/$/, "");
+    const sendTo = link.matches('a.Server[href^="byond://"]')
+      ? CONVERSION_ID
+      : destinations.get(destination);
+
+    if (!sendTo) return;
 
     window.gtag("event", "conversion", {
-      send_to: CONVERSION_ID
+      send_to: sendTo
     });
-  }, true);
+  }
+
+  document.addEventListener("click", trackClick, true);
+  document.addEventListener("auxclick", trackClick, true);
 })();
